@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-221237-4765-DoublyNonnegativeConeComparisonForSemidefiniteBlocks",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the inclusion relationship in both directions between the NN-type and BD-type generalized doubly nonnegative cones for every product $K$ specified in the assumptions. The authors left this comparison open in the cited preprint.\n\nThe Lean target states the full classification. For every such $K$,\n$$\n\\begin{aligned}\n\\mathrm{DNN}^{\\mathrm{NN}}(K) &\\subseteq \\mathrm{DNN}^{\\mathrm{BD}}(K),\\\\\n\\mathrm{DNN}^{\\mathrm{BD}}(K) &\\subseteq \\mathrm{DNN}^{\\mathrm{NN}}(K)\n\\quad\\Longleftrightarrow\\quad m_1=\\cdots=m_r=1.\n\\end{aligned}\n$$\nThus the forward inclusion is strict exactly when some block has size at least two.",
+          "title": "Doubly nonnegative cone comparison for semidefinite blocks",
+          "value": "Determine both inclusion directions for every product of a nonnegative orthant and positive semidefinite cones, including exactly when the two cones coincide."
+        },
+        "zh": {
+          "statement": "对假设中给出的每个直积 $K$，确定 NN 型与 BD 型广义双重非负锥在两个方向上的包含关系。作者在所引预印本中将这一比较列为未决。\n\nLean 目标给出完整的分类。对每个这样的 $K$，\n$$\n\\begin{aligned}\n\\mathrm{DNN}^{\\mathrm{NN}}(K) &\\subseteq \\mathrm{DNN}^{\\mathrm{BD}}(K),\\\\\n\\mathrm{DNN}^{\\mathrm{BD}}(K) &\\subseteq \\mathrm{DNN}^{\\mathrm{NN}}(K)\n\\quad\\Longleftrightarrow\\quad m_1=\\cdots=m_r=1.\n\\end{aligned}\n$$\n因此，正向包含严格成立当且仅当至少一个矩阵块的阶数不小于二。",
+          "title": "半正定锥直积上的广义双重非负锥比较",
+          "value": "确定非负正交象限与半正定锥的直积上两种广义双重非负锥在两个方向上的包含关系，并给出它们相等的充要条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mitsuhiro Nishijima",
+          "Kazuhide Nakata"
+        ],
+        "locator": "Section 4.2, final paragraph after Theorem 4.17, page 21, and Section 6, page 27 of the arXiv v4 preprint",
+        "path": "README.md",
+        "prior_credit": "Nishijima and Nakata posed the comparison and defined the NN-type cone. Burer and Dong introduced the BD-type cone in Section 4 of their 2012 paper.",
+        "revision": "15b182c01339d90558ac9807962ed7725ede82ac",
+        "sha256": "ae0662ee85812f07af03613473b7bb693cc197b0ae7b377d7ee1dcf19fbc1293"
+      },
+      "state": "preparing",
+      "target_digest": "c78556a707ecab22fc9ad585c10680013934c2cf7d1227ab7e30366ea9bee0ee"
+    }
+  }
 }
