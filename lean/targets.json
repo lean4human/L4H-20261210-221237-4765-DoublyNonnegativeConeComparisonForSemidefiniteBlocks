@@ -24,6 +24,30 @@
           "value": "确定非负正交象限与半正定锥的直积上两种广义双重非负锥在两个方向上的包含关系，并给出它们相等的充要条件。"
         }
       },
+      "review": {
+        "boundary_cases": "A zero orthant dimension allows pure semidefinite products as in Section 6. A positive finite block count keeps at least one factor. Order one factors are allowed, and the dimension formula applies to each such scalar block.",
+        "correspondence": {
+          "conclusion": "The frozen target requires the NN cone to be included in the BD cone for each product and the reverse inclusion to hold exactly when all of its positive semidefinite factors have order one.",
+          "correspondence": "The finite coordinate model transports the paper’s symmetric matrix blocks isometrically to real coordinates. The sum of squares test and trace dual agree with the paper, and self duality and spectral decomposition give equivalence of cone preservation and the dual extreme ray test.",
+          "definitions": "Examples 2.2 and 2.4 and Section 4.2 supply the factor cones, trace isometry and product Jordan square. Theorem 3.5 and Definitions 3.6 and 3.7 define the zero level approximation and the two generalized doubly nonnegative cones.",
+          "hypotheses": "The orthant dimension is a nonnegative integer, there is a positive finite number of positive semidefinite factors, and each factor has positive integer order. The outer quantifiers place no relation between the orders.",
+          "reviewer": "site-review-96c-cV5JhiJSb1_n5wQ_lRwdXA6bosMzcIhvt-GlgrA",
+          "scope": "The target covers the NN and BD part of the authors’ semidefinite product inquiry. The separately posed ZVP and BD comparison and the second order cone conjecture have their own subjects. The stated size criterion is the proposed resolution to verify.",
+          "source_statement": "The last paragraph of Section 4.2 in arXiv version four leaves the theoretical NN and BD inclusion relationship open for the specified semidefinite product family. Section 6 reiterates the question and discusses the pure positive semidefinite case."
+        },
+        "dependencies": "The static correspondence uses real homogeneous quadratic form representations, trace isometry, self duality, and spectral generation of the positive semidefinite factors. The frozen file imports Mathlib.",
+        "domains": "All vector and matrix coefficients are real. An orthant coordinate is indexed separately from each upper triangular block entry, and the candidate matrices are real symmetric operators on the full product coordinate space.",
+        "evidence": {
+          "audit_sha256": "521c3ad356685f9006bb1c8195863c8ee097fd813ba1e1cdd745a8c43f102bf5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1719073998b7d9f06b46f175a61c896fd57bb1d8388c52e23bc71e5a4d708b3a"
+        },
+        "nonvacuity": "There are admissible products with a single factor of order one and also with a single factor of order two. The zero operator satisfies both membership conditions and the identity operator preserves the product cone.",
+        "preparer": "site-publication-15b182c01339d90558ac9807962ed7725ede82ac",
+        "reviewer": "site-review-96c-cV5JhiJSb1_n5wQ_lRwdXA6bosMzcIhvt-GlgrA",
+        "source_sha256": "ae0662ee85812f07af03613473b7bb693cc197b0ae7b377d7ee1dcf19fbc1293",
+        "target_digest": "c78556a707ecab22fc9ad585c10680013934c2cf7d1227ab7e30366ea9bee0ee"
+      },
       "source": {
         "authors": [
           "Mitsuhiro Nishijima",
@@ -35,7 +59,7 @@
         "revision": "15b182c01339d90558ac9807962ed7725ede82ac",
         "sha256": "ae0662ee85812f07af03613473b7bb693cc197b0ae7b377d7ee1dcf19fbc1293"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c78556a707ecab22fc9ad585c10680013934c2cf7d1227ab7e30366ea9bee0ee"
     }
   }
