@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty orthant index leaves the matrix blocks, and an order one matrix block contributes one real coordinate.",
+      "clause": "product-parameters-and-coordinates",
+      "conclusion": "The real ambient space has exactly the stated sum of the orthant dimension and the triangular block dimensions.",
+      "definitions": "The finite sum type indexes the orthant coordinates and one upper triangular coordinate for each matrix entry on or above the diagonal.",
+      "dependencies": "The model uses finite index types and real coordinates. Renaming the paper’s finite coordinate enumeration preserves the dot product.",
+      "hypotheses": "The implications require a positive block count and positive order for every block. A natural orthant dimension may be zero.",
+      "nonvacuity": "One order one block and one order two block each give realizable parameter choices, even with a zero dimensional orthant.",
+      "quantifiers": "The outer universal quantifier ranges over every natural orthant dimension and block count, with one natural order assigned to each block.",
+      "scope_and_credit": "Section 4.2 specifies the product and its coordinate ranks. Section 6 explicitly discusses a pure semidefinite cone.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An order one block uses only the diagonal branch. Any block of larger order also uses the two off diagonal indexing cases.",
+      "clause": "trace-isometric-vectorization",
+      "conclusion": "Swapped indices recover equal entries, and the scaling reproduces the trace inner product as the dot product of the stored coordinates.",
+      "definitions": "The inverse vectorization divides an off diagonal coordinate by the square root of two and leaves a diagonal coordinate unchanged.",
+      "dependencies": "The trace isometry uses the two equal off diagonal contributions in a symmetric matrix and the identity for the square of the square root of two.",
+      "hypotheses": "The indices of the recovered matrix belong to the same finite block. The stored coordinate is the upper triangular entry.",
+      "nonvacuity": "Every upper triangular real array determines a symmetric block, with the off diagonal coordinates scaled by a nonzero real factor.",
+      "quantifiers": "For any ambient vector and any given block, the recovery formula specifies an entry for every pair of row and column indices.",
+      "scope_and_credit": "Example 2.4 of Nishijima and Nakata specifies the isometric vectorization and its inverse.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With zero orthant dimension the coordinate tests are empty. An order one block gives the scalar nonnegativity test.",
+      "clause": "product-cone-membership",
+      "conclusion": "The membership predicate expresses exactly the stated direct product of the orthant and the vectorized positive semidefinite cones.",
+      "definitions": "A recovered real symmetric block is positive semidefinite precisely when its quadratic form is nonnegative on every real vector.",
+      "dependencies": "The matrix membership test uses the symmetric inverse vectorization and the usual real quadratic form criterion for positive semidefiniteness.",
+      "hypotheses": "The orthant and block tests occur together for the same ambient vector and use the stipulated positive block orders.",
+      "nonvacuity": "The zero vector lies in the cone, and the vectorization of identity blocks with nonnegative orthant coordinates gives nonzero examples.",
+      "quantifiers": "Membership tests each orthant coordinate and tests each matrix block against every real vector of that block’s order.",
+      "scope_and_credit": "Examples 2.2 and 2.4 identify the factor cones. The product is the one introduced in Section 4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no orthant coordinates only the matrix branch is used. An order one matrix block squares its sole coordinate.",
+      "clause": "jordan-square",
+      "conclusion": "The resulting vector is the product Jordan square specified in the frozen manuscript and in the source product algebra.",
+      "definitions": "The orthant uses scalar squaring. A matrix block uses ordinary multiplication of the recovered symmetric matrix by itself and then vectorizes it.",
+      "dependencies": "The matrix identity for Jordan self product yields the ordinary matrix square. The product algebra applies this operation independently in each factor.",
+      "hypotheses": "The entrywise multiplication sum runs through the same block only, and the output off diagonal entries receive the vectorization factor.",
+      "nonvacuity": "The zero input and tuples with one nonzero matrix block are legitimate inputs, including symmetric matrices outside the cone.",
+      "quantifiers": "The map assigns a coordinate to every ambient input and index. The input ranges over the full real space used for the polynomial pullback.",
+      "scope_and_credit": "Examples 2.2 and 2.4 and the opening formulas of Section 4.2 give the factor squares and their direct product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index count may be zero and the empty sum represents the zero polynomial. The factors are homogeneous of degree two or zero.",
+      "clause": "zeroth-approximation-sos",
+      "conclusion": "The equality expresses membership of the quartic pullback in the finite homogeneous sum of squares cone.",
+      "definitions": "Each coefficient matrix represents a real homogeneous quadratic polynomial. Every such polynomial has a symmetric coefficient representation.",
+      "dependencies": "Equality as functions on a finite dimensional real vector space identifies polynomials, and nonnegative convex weights can be absorbed into the squares.",
+      "hypotheses": "The test is applied to symmetric matrices in the NN definition and uses the displayed Jordan pullback at level zero.",
+      "nonvacuity": "A zero test matrix admits the empty certificate. The definition also permits a finite family with nonzero quadratic forms.",
+      "quantifiers": "There exists one finite family of real quadratic coefficient matrices whose squared forms give the equality for every ambient real input.",
+      "scope_and_credit": "Section 2.1 defines the homogeneous sum of squares cone and Theorem 3.5 supplies the level zero approximation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero test has zero pairing for every candidate. The dimension is positive because there is at least one positive order matrix block.",
+      "clause": "nn-trace-dual",
+      "conclusion": "The predicate is the dual cone of precisely the zeroth approximation in the real symmetric matrix space.",
+      "definitions": "The sum of the entrywise products is the Frobenius pairing and equals the paper’s trace pairing on real symmetric matrices.",
+      "dependencies": "The interpretation uses the real trace dual and the earlier sum of squares pullback, with the symmetric space enforced explicitly.",
+      "hypotheses": "Membership requires symmetry of the candidate and tests only symmetric matrices in the stipulated zeroth NN approximation.",
+      "nonvacuity": "The zero candidate is symmetric and has zero pairing with all tests, so the NN membership predicate has an instance in each allowed product.",
+      "quantifiers": "For each symmetric candidate, the nonnegative pairing condition applies to every symmetric test matrix meeting the quartic sum of squares condition.",
+      "scope_and_credit": "Theorem 3.5 gives the approximation and Definition 3.6 of Nishijima and Nakata takes its dual.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero input maps to zero. The pure matrix cone case uses the same extreme ray condition with no orthant generators.",
+      "clause": "bd-positivity-and-preservation",
+      "conclusion": "Preservation of the entire cone is equivalent to the original condition on dual extreme rays by linearity and finite sums of such generators.",
+      "definitions": "Symmetry together with nonnegative quadratic form is positive semidefiniteness. Matrix action is the standard dot product in each row.",
+      "dependencies": "The equivalence uses self duality under the trace isometry and spectral decompositions of the positive semidefinite factors.",
+      "hypotheses": "The product is self dual. Its elements are finite nonnegative sums of generators obtained from orthant coordinate rays and rank one positive semidefinite rays.",
+      "nonvacuity": "The identity linear operator is positive semidefinite and maps every product cone vector to itself.",
+      "quantifiers": "The positive semidefinite test ranges over all real vectors. The preservation implication ranges over every member of the product cone.",
+      "scope_and_credit": "Definition 3.7 credits Burer and Dong for the BD cone. Section 6 describes the rank one extreme rays in the pure semidefinite case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication covers one or more positive order blocks, an empty orthant, and products where every block is of order one.",
+      "clause": "nn-included-in-bd",
+      "conclusion": "Lean membership in NN implies membership in BD for this product, giving exactly the forward subset relation stated in the manuscript.",
+      "definitions": "The two predicates in the implication denote the trace dual NN cone and the positive semidefinite cone preserving BD cone.",
+      "dependencies": "The forward obligation uses the same ambient real matrix space and product for both predicates. The Lean statement imports Mathlib.",
+      "hypotheses": "A symmetric candidate is assumed to meet all of the zero level NN trace tests. The previously specified dimension assumptions apply.",
+      "nonvacuity": "The zero matrix is in NN for each allowed product, so the premise admits actual candidates.",
+      "quantifiers": "For each admissible product, every real matrix on the ambient index set is subject to the forward membership implication.",
+      "scope_and_credit": "The end of Section 4.2 asks for the theoretical NN and BD comparison. This direction is one component of the proposed classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all order one case includes a single scalar block. The complementary case includes a pure order two block and products with any larger block.",
+      "clause": "reverse-inclusion-if-and-only-if",
+      "conclusion": "Both directions of the equivalence are obligations. Together with forward inclusion they give equality exactly for all order one blocks and strict inclusion otherwise.",
+      "definitions": "The reverse inclusion is the universal converse of the first clause. Strictness means forward inclusion holds and reverse inclusion fails.",
+      "dependencies": "Since positive block orders are natural, failure of the all order one condition is equivalent to at least one order being at least two.",
+      "hypotheses": "The implication uses the same two cones and the original dimension assumptions. The right side of the equivalence concerns all block indices.",
+      "nonvacuity": "Admissible dimension choices exist on both sides of the size criterion, and BD membership has the identity operator as a candidate.",
+      "quantifiers": "For each admissible product the universal implication from BD membership to NN membership is equivalent to every block having order one.",
+      "scope_and_credit": "The source asks for the inclusion relationship in Section 4.2 and returns to it in Section 6. The size criterion is the answer proposed by the frozen goal.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1719073998b7d9f06b46f175a61c896fd57bb1d8388c52e23bc71e5a4d708b3a",
+  "repository": "lean4human/L4H-20261210-221237-4765-DoublyNonnegativeConeComparisonForSemidefiniteBlocks",
+  "reviewer_operation": "site-review-96c-cV5JhiJSb1_n5wQ_lRwdXA6bosMzcIhvt-GlgrA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses anchor the entire frozen comparison in the README and Target.lean. They account for the product dimensions and coordinates, inverse trace isometry, cone membership, both Jordan square operations, the homogeneous sum of squares pullback, the NN trace dual, and the equivalent BD extreme ray and preservation conditions. The two final clauses require universal NN to BD inclusion and the complete criterion for the reverse direction, covering equality and strictness for every admissible product. The last paragraph of Section 4.2 and the discussion in Section 6 attest the original authors’ semidefinite product question.",
+  "source_digest": "ae0662ee85812f07af03613473b7bb693cc197b0ae7b377d7ee1dcf19fbc1293",
+  "target_id": "proposition"
+}
