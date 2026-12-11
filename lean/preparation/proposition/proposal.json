@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p\\ge 0$, $r\\ge 1$, and $m_1,\\ldots,m_r\\ge 1$ be integers. For a positive integer $m$, write $\\mathbb S^m$ for the real symmetric $m\\times m$ matrices and $\\mathbb S^m_+$ for their positive semidefinite cone. Let $\\operatorname{svec}$ list the upper-triangular entries with off-diagonal entries multiplied by $\\sqrt{2}$, so the trace inner product becomes the Euclidean dot product. Write $\\operatorname{smat}$ for its inverse. Put\n$$\nn=p+\\sum_{h=1}^{r}\\frac{m_h(m_h+1)}2,\\qquad\nK=\\mathbb R_+^p\\times\\prod_{h=1}^{r}\\operatorname{svec}(\\mathbb S^{m_h}_+)\\subseteq\\mathbb R^n.\n$$",
+      "id": "product-parameters-and-coordinates",
+      "lean_fragment": "  ∀ (p r : ℕ) (m : Fin r → ℕ), 0 < r → (∀ h : Fin r, 1 ≤ m h) →\n    let I := Fin p ⊕ (Σ h : Fin r, {ij : Fin (m h) × Fin (m h) // ij.1 ≤ ij.2})\n    let V := I → ℝ\n    let S := Matrix I I ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p\\ge 0$, $r\\ge 1$, and $m_1,\\ldots,m_r\\ge 1$ be integers. For a positive integer $m$, write $\\mathbb S^m$ for the real symmetric $m\\times m$ matrices and $\\mathbb S^m_+$ for their positive semidefinite cone. Let $\\operatorname{svec}$ list the upper-triangular entries with off-diagonal entries multiplied by $\\sqrt{2}$, so the trace inner product becomes the Euclidean dot product. Write $\\operatorname{smat}$ for its inverse. Put",
+      "id": "trace-isometric-vectorization",
+      "lean_fragment": "    let smat (x : V) (h : Fin r) (i j : Fin (m h)) : ℝ :=\n      if hij : i ≤ j then\n        x (Sum.inr ⟨h, ⟨(i, j), hij⟩⟩) / (if i = j then 1 else Real.sqrt 2)\n      else\n        x (Sum.inr ⟨h, ⟨(j, i), le_of_lt (lt_of_not_ge hij)⟩⟩) / Real.sqrt 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p\\ge 0$, $r\\ge 1$, and $m_1,\\ldots,m_r\\ge 1$ be integers. For a positive integer $m$, write $\\mathbb S^m$ for the real symmetric $m\\times m$ matrices and $\\mathbb S^m_+$ for their positive semidefinite cone. Let $\\operatorname{svec}$ list the upper-triangular entries with off-diagonal entries multiplied by $\\sqrt{2}$, so the trace inner product becomes the Euclidean dot product. Write $\\operatorname{smat}$ for its inverse. Put\n$$\nn=p+\\sum_{h=1}^{r}\\frac{m_h(m_h+1)}2,\\qquad\nK=\\mathbb R_+^p\\times\\prod_{h=1}^{r}\\operatorname{svec}(\\mathbb S^{m_h}_+)\\subseteq\\mathbb R^n.\n$$",
+      "id": "product-cone-membership",
+      "lean_fragment": "    let inK (x : V) : Prop :=\n      (∀ i : Fin p, 0 ≤ x (Sum.inl i)) ∧\n        ∀ (h : Fin r) (z : Fin (m h) → ℝ),\n          0 ≤ Finset.univ.sum (fun i : Fin (m h) =>\n            Finset.univ.sum (fun j : Fin (m h) => z i * smat x h i j * z j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The product Jordan square $q$ squares the orthant coordinates and sends each semidefinite block $z$ to $\\operatorname{svec}(\\operatorname{smat}(z)^2)$.",
+      "id": "jordan-square",
+      "lean_fragment": "    let jordanSquare : V → V := fun x a =>\n      match a with\n      | Sum.inl i => (x (Sum.inl i)) ^ 2\n      | Sum.inr ⟨h, ij⟩ =>\n        let i := ij.val.1\n        let j := ij.val.2\n        (if i = j then 1 else Real.sqrt 2) *\n          Finset.univ.sum (fun k : Fin (m h) => smat x h i k * smat x h k j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Sigma_{n,4}$ be the cone of finite sums of squares of real homogeneous quadratic polynomials in $n$ variables. Use the trace inner product on $\\mathbb S^n$ to take the dual of the zeroth NN approximation,\n$$\n\\mathcal K_{\\mathrm{NN},0}(K)=\n\\{A\\in\\mathbb S^n:q(x)^{\\mathsf T}Aq(x)\\in\\Sigma_{n,4}\\},\n\\qquad\n\\mathrm{DNN}^{\\mathrm{NN}}(K)=\\mathcal K_{\\mathrm{NN},0}(K)^* .\n$$",
+      "id": "zeroth-approximation-sos",
+      "lean_fragment": "    let sosPullback (A : S) : Prop :=\n      ∃ (k : ℕ) (Q : Fin k → S), ∀ x : V,\n        quadratic A (jordanSquare x) =\n          Finset.univ.sum (fun b : Fin k => (quadratic (Q b) x) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Sigma_{n,4}$ be the cone of finite sums of squares of real homogeneous quadratic polynomials in $n$ variables. Use the trace inner product on $\\mathbb S^n$ to take the dual of the zeroth NN approximation,\n$$\n\\mathcal K_{\\mathrm{NN},0}(K)=\n\\{A\\in\\mathbb S^n:q(x)^{\\mathsf T}Aq(x)\\in\\Sigma_{n,4}\\},\n\\qquad\n\\mathrm{DNN}^{\\mathrm{NN}}(K)=\\mathcal K_{\\mathrm{NN},0}(K)^* .\n$$",
+      "id": "nn-trace-dual",
+      "lean_fragment": "    let pairing (X A : S) : ℝ :=\n      Finset.univ.sum (fun i : I => Finset.univ.sum (fun j : I => X i j * A i j))\n    let sosPullback (A : S) : Prop :=\n      ∃ (k : ℕ) (Q : Fin k → S), ∀ x : V,\n        quadratic A (jordanSquare x) =\n          Finset.univ.sum (fun b : Fin k => (quadratic (Q b) x) ^ 2)\n    let nn (X : S) : Prop :=\n      symmetric X ∧ ∀ A : S, symmetric A → sosPullback A → 0 ≤ pairing X A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Writing $K^*$ for the Euclidean dual and $\\operatorname{Ext}(K^*)$ for the set of nonzero generators of its extreme rays, define\n$$\n\\mathrm{DNN}^{\\mathrm{BD}}(K)=\n\\{X\\in\\mathbb S^n_+:Xs\\in K\\ \\forall s\\in\\operatorname{Ext}(K^*)\\}.\n$$\nHere $K$ is self-dual, and each of its elements is a finite nonnegative combination of its extreme-ray generators. The Lean target uses the equivalent condition $XK\\subseteq K$.",
+      "id": "bd-positivity-and-preservation",
+      "lean_fragment": "    let bd (X : S) : Prop :=\n      symmetric X ∧ (∀ x : V, 0 ≤ quadratic X x) ∧ ∀ x : V, inK x → inK (act X x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target states the full classification. For every such $K$,\n$$\n\\begin{aligned}\n\\mathrm{DNN}^{\\mathrm{NN}}(K) &\\subseteq \\mathrm{DNN}^{\\mathrm{BD}}(K),\\\\",
+      "id": "nn-included-in-bd",
+      "lean_fragment": "    (∀ X : S, nn X → bd X) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathrm{DNN}^{\\mathrm{BD}}(K) &\\subseteq \\mathrm{DNN}^{\\mathrm{NN}}(K)\n\\quad\\Longleftrightarrow\\quad m_1=\\cdots=m_r=1.\n\\end{aligned}\n$$\nThus the forward inclusion is strict exactly when some block has size at least two.",
+      "id": "reverse-inclusion-if-and-only-if",
+      "lean_fragment": "      ((∀ X : S, bd X → nn X) ↔ ∀ h : Fin r, m h = 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-15b182c01339d90558ac9807962ed7725ede82ac",
+  "reading": {
+    "en": {
+      "contribution": "The formal target asks for uniform inclusion of the NN cone in the BD cone and classifies the reverse inclusion by the orders of the positive semidefinite factors. It models the NN cone through the trace dual of the zeroth homogeneous sum of squares approximation and the BD cone through positive semidefinite operators that preserve the product cone.",
+      "credit": "Mitsuhiro Nishijima and Kazuhide Nakata posed the semidefinite product comparison and defined the NN cone. Samuel Burer and Hongbo Dong introduced the BD cone. Trureturing records a written argument for the forward inclusion on semidefinite products and a separate Lean theorem for the forward inclusion on Lorentz products.",
+      "motivation": "The two generalized doubly nonnegative cones give relaxations for generalized completely positive programming. Comparing them on products with positive semidefinite factors determines which relaxation is tighter and when the relaxations use the same cone.",
+      "statement": "Determine the inclusion relationship in both directions between the NN-type and BD-type generalized doubly nonnegative cones for every product $K$ specified in the assumptions. The authors left this comparison open in the cited preprint.\n\nThe Lean target states the full classification. For every such $K$,\n$$\n\\begin{aligned}\n\\mathrm{DNN}^{\\mathrm{NN}}(K) &\\subseteq \\mathrm{DNN}^{\\mathrm{BD}}(K),\\\\\n\\mathrm{DNN}^{\\mathrm{BD}}(K) &\\subseteq \\mathrm{DNN}^{\\mathrm{NN}}(K)\n\\quad\\Longleftrightarrow\\quad m_1=\\cdots=m_r=1.\n\\end{aligned}\n$$\nThus the forward inclusion is strict exactly when some block has size at least two.",
+      "title": "Doubly nonnegative cone comparison for semidefinite blocks"
+    },
+    "zh": {
+      "contribution": "形式化目标要求对所有指定直积证明 NN 型锥包含于 BD 型锥，并按半正定因子的阶数刻画反向包含。目标以齐次平方和零阶近似的迹对偶定义 NN 型锥，以保持直积锥的半正定算子定义 BD 型锥。",
+      "credit": "Mitsuhiro Nishijima 与 Kazuhide Nakata 提出半正定直积上的比较问题并定义 NN 型锥。Samuel Burer 与 Hongbo Dong 提出 BD 型锥。Trureturing 档案记录了半正定直积正向包含的文字论证，并登记了二阶锥直积正向包含的独立 Lean 定理。",
+      "motivation": "两种广义双重非负锥都用于广义完全正规划的松弛。比较含半正定因子的直积上的这两种锥，可以确定松弛的强弱，以及何时两种松弛由同一个锥给出。",
+      "statement": "对假设中给出的每个直积 $K$，确定 NN 型与 BD 型广义双重非负锥在两个方向上的包含关系。作者在所引预印本中将这一比较列为未决。\n\nLean 目标给出完整的分类。对每个这样的 $K$，\n$$\n\\begin{aligned}\n\\mathrm{DNN}^{\\mathrm{NN}}(K) &\\subseteq \\mathrm{DNN}^{\\mathrm{BD}}(K),\\\\\n\\mathrm{DNN}^{\\mathrm{BD}}(K) &\\subseteq \\mathrm{DNN}^{\\mathrm{NN}}(K)\n\\quad\\Longleftrightarrow\\quad m_1=\\cdots=m_r=1.\n\\end{aligned}\n$$\n因此，正向包含严格成立当且仅当至少一个矩阵块的阶数不小于二。",
+      "title": "半正定锥直积上的广义双重非负锥比较"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-221237-4765-DoublyNonnegativeConeComparisonForSemidefiniteBlocks",
+  "review_scope": {
+    "boundary_cases": "A zero orthant dimension allows pure semidefinite products as in Section 6. A positive finite block count keeps at least one factor. Order one factors are allowed, and the dimension formula applies to each such scalar block.",
+    "correspondence": {
+      "conclusion": "The frozen target requires the NN cone to be included in the BD cone for each product and the reverse inclusion to hold exactly when all of its positive semidefinite factors have order one.",
+      "correspondence": "The finite coordinate model transports the paper’s symmetric matrix blocks isometrically to real coordinates. The sum of squares test and trace dual agree with the paper, and self duality and spectral decomposition give equivalence of cone preservation and the dual extreme ray test.",
+      "definitions": "Examples 2.2 and 2.4 and Section 4.2 supply the factor cones, trace isometry and product Jordan square. Theorem 3.5 and Definitions 3.6 and 3.7 define the zero level approximation and the two generalized doubly nonnegative cones.",
+      "hypotheses": "The orthant dimension is a nonnegative integer, there is a positive finite number of positive semidefinite factors, and each factor has positive integer order. The outer quantifiers place no relation between the orders.",
+      "reviewer": "site-review-96c-cV5JhiJSb1_n5wQ_lRwdXA6bosMzcIhvt-GlgrA",
+      "scope": "The target covers the NN and BD part of the authors’ semidefinite product inquiry. The separately posed ZVP and BD comparison and the second order cone conjecture have their own subjects. The stated size criterion is the proposed resolution to verify.",
+      "source_statement": "The last paragraph of Section 4.2 in arXiv version four leaves the theoretical NN and BD inclusion relationship open for the specified semidefinite product family. Section 6 reiterates the question and discusses the pure positive semidefinite case."
+    },
+    "dependencies": "The static correspondence uses real homogeneous quadratic form representations, trace isometry, self duality, and spectral generation of the positive semidefinite factors. The frozen file imports Mathlib.",
+    "domains": "All vector and matrix coefficients are real. An orthant coordinate is indexed separately from each upper triangular block entry, and the candidate matrices are real symmetric operators on the full product coordinate space.",
+    "nonvacuity": "There are admissible products with a single factor of order one and also with a single factor of order two. The zero operator satisfies both membership conditions and the identity operator preserves the product cone.",
+    "preparer": "site-publication-15b182c01339d90558ac9807962ed7725ede82ac",
+    "reviewer": "site-review-96c-cV5JhiJSb1_n5wQ_lRwdXA6bosMzcIhvt-GlgrA",
+    "source_sha256": "ae0662ee85812f07af03613473b7bb693cc197b0ae7b377d7ee1dcf19fbc1293",
+    "target_digest": "c78556a707ecab22fc9ad585c10680013934c2cf7d1227ab7e30366ea9bee0ee"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mitsuhiro Nishijima",
+      "Kazuhide Nakata"
+    ],
+    "locator": "Section 4.2, final paragraph after Theorem 4.17, page 21, and Section 6, page 27 of the arXiv v4 preprint",
+    "path": "README.md",
+    "prior_credit": "Nishijima and Nakata posed the comparison and defined the NN-type cone. Burer and Dong introduced the BD-type cone in Section 4 of their 2012 paper.",
+    "revision": "15b182c01339d90558ac9807962ed7725ede82ac",
+    "sha256": "ae0662ee85812f07af03613473b7bb693cc197b0ae7b377d7ee1dcf19fbc1293"
+  },
+  "source_digest": "ae0662ee85812f07af03613473b7bb693cc197b0ae7b377d7ee1dcf19fbc1293",
+  "sources": {
+    "README.md": {
+      "sha256": "ae0662ee85812f07af03613473b7bb693cc197b0ae7b377d7ee1dcf19fbc1293"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p r : ℕ) (m : Fin r → ℕ), 0 < r → (∀ h : Fin r, 1 ≤ m h) →\n    let I := Fin p ⊕ (Σ h : Fin r, {ij : Fin (m h) × Fin (m h) // ij.1 ≤ ij.2})\n    let V := I → ℝ\n    let S := Matrix I I ℝ\n    let smat (x : V) (h : Fin r) (i j : Fin (m h)) : ℝ :=\n      if hij : i ≤ j then\n        x (Sum.inr ⟨h, ⟨(i, j), hij⟩⟩) / (if i = j then 1 else Real.sqrt 2)\n      else\n        x (Sum.inr ⟨h, ⟨(j, i), le_of_lt (lt_of_not_ge hij)⟩⟩) / Real.sqrt 2\n    let jordanSquare : V → V := fun x a =>\n      match a with\n      | Sum.inl i => (x (Sum.inl i)) ^ 2\n      | Sum.inr ⟨h, ij⟩ =>\n        let i := ij.val.1\n        let j := ij.val.2\n        (if i = j then 1 else Real.sqrt 2) *\n          Finset.univ.sum (fun k : Fin (m h) => smat x h i k * smat x h k j)\n    let inK (x : V) : Prop :=\n      (∀ i : Fin p, 0 ≤ x (Sum.inl i)) ∧\n        ∀ (h : Fin r) (z : Fin (m h) → ℝ),\n          0 ≤ Finset.univ.sum (fun i : Fin (m h) =>\n            Finset.univ.sum (fun j : Fin (m h) => z i * smat x h i j * z j))\n    let symmetric (A : S) : Prop := ∀ i j : I, A i j = A j i\n    let act (A : S) (x : V) : V :=\n      fun i => Finset.univ.sum (fun j : I => A i j * x j)\n    let quadratic (A : S) (x : V) : ℝ :=\n      Finset.univ.sum (fun i : I => x i * act A x i)\n    let pairing (X A : S) : ℝ :=\n      Finset.univ.sum (fun i : I => Finset.univ.sum (fun j : I => X i j * A i j))\n    let sosPullback (A : S) : Prop :=\n      ∃ (k : ℕ) (Q : Fin k → S), ∀ x : V,\n        quadratic A (jordanSquare x) =\n          Finset.univ.sum (fun b : Fin k => (quadratic (Q b) x) ^ 2)\n    let nn (X : S) : Prop :=\n      symmetric X ∧ ∀ A : S, symmetric A → sosPullback A → 0 ≤ pairing X A\n    let bd (X : S) : Prop :=\n      symmetric X ∧ (∀ x : V, 0 ≤ quadratic X x) ∧ ∀ x : V, inK x → inK (act X x)\n    (∀ X : S, nn X → bd X) ∧\n      ((∀ X : S, bd X → nn X) ↔ ∀ h : Fin r, m h = 1)\n",
+    "state": "preparing",
+    "target_digest": "c78556a707ecab22fc9ad585c10680013934c2cf7d1227ab7e30366ea9bee0ee"
+  },
+  "target_id": "proposition"
+}
